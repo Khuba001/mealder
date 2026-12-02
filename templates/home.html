@@ -1,0 +1,41 @@
+{%extends "layout.html" %}
+{% block content %}
+
+<div class="d-flex min-vh-100 align-items-center ">
+    <div class="container">
+        {% set colors = ['primary', 'success', 'danger', 'warning', 'info', 'secondary']%}
+        <div class="row">
+            {% for meal in meals%}
+            <div class="col-3">
+
+                <section class="card">
+                    <div class="card-header text-center bg-{{colors[loop.index0]}}">
+
+                        <h4 class="card-title mb-0">{{meal.name.upper()}}</h4>
+                    </div>
+                    <div class="card-body ">
+
+                        <div class="list-group">
+                            {%for ingredient in meal.options%}
+                            <button type="button" data-id="{{ingredient.id}}" class='btn btn-outline-dark mb-4 text-center'>
+                                    <b>{{ingredient.upper()}}</b>
+
+                            </button>
+                            {%endfor%}
+                        </div>
+                    </div>
+                </section>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="row mt-4 ">
+            <div class="col text-center   ">
+
+            <btn class="btn btn-outline-dark " type="button"><b>SUBMIT</b></btn>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
