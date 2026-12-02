@@ -1,9 +1,12 @@
 from fastapi import FastAPI, Request
 from fastapi.templating import Jinja2Templates
+from fastapi.staticfiles import StaticFiles
 
 app = FastAPI()
 
 templates = Jinja2Templates(directory="templates")
+app.mount("/static", StaticFiles(directory="static"), name="static")
+
 
 meal = [{"id":1, "name":'chicken', "options":['Pan seared','Roast','Grill','Fry']},{"id":2,"name":'beef', "options":['Pan seared','Roast','Grill','Fry']},{"id":1, "name":'chicken', "options":['Pan seared','Roast','Grill','Fry']},{"id":1, "name":'chicken', "options":['Pan seared','Roast','Grill','Fry']}]
 
